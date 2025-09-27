@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Translation Memory Explorer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-3">
+                <i class="bi bi-translate text-primary"></i>
+                Translation Memory Explorer
+            </h1>
+            <p class="lead text-muted">
+                Esplora e analizza memorie di traduzione TMX con strumenti interattivi
+            </p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-file-text display-4 text-info mb-3"></i>
+                        <h5 class="card-title">{{ total_segments }}</h5>
+                        <p class="card-text text-muted">Segmenti di traduzione</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-globe display-4 text-success mb-3"></i>
+                        <h5 class="card-title">EN → IT</h5>
+                        <p class="card-text text-muted">Inglese - Italiano</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-book display-4 text-warning mb-3"></i>
+                        <h5 class="card-title">DeLillo</h5>
+                        <p class="card-text text-muted">Letteratura contemporanea</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning me-2"></i>
+                    Inizia l'esplorazione
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('explorer') }}" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-search me-2"></i>
+                            Esplora segmenti
+                        </a>
+                        <p class="text-muted small mt-2">
+                            Naviga, cerca e filtra i segmenti di traduzione
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <button class="btn btn-outline-secondary btn-lg w-100" onclick="loadStats()">
+                            <i class="bi bi-bar-chart me-2"></i>
+                            Statistiche
+                        </button>
+                        <p class="text-muted small mt-2">
+                            Analisi statistiche del corpus di traduzione
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Container (will be populated by JavaScript) -->
+        <div id="statsContainer" class="mt-4" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-bar-chart me-2"></i>
+                        Statistiche del dataset
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="statsContent">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Caricamento...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Preview -->
+        <div class="mt-5">
+            <h3 class="text-center mb-4">Funzionalità disponibili</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-search text-primary me-3 fs-4"></i>
+                                <div>
+                                    <h6>Ricerca testuale</h6>
+                                    <p class="text-muted small mb-0">
+                                        Cerca testo nelle traduzioni inglesi e italiane
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-list-ul text-success me-3 fs-4"></i>
+                                <div>
+                                    <h6>Navigazione paginata</h6>
+                                    <p class="text-muted small mb-0">
+                                        Esplora grandi dataset con paginazione efficiente
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-graph-up text-info me-3 fs-4"></i>
+                                <div>
+                                    <h6>Analisi statistiche</h6>
+                                    <p class="text-muted small mb-0">
+                                        Lunghezze, distribuzione, qualità delle traduzioni
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-download text-warning me-3 fs-4"></i>
+                                <div>
+                                    <h6>Export dati</h6>
+                                    <p class="text-muted small mb-0">
+                                        Esporta risultati in vari formati
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function loadStats() {
+    const container = document.getElementById('statsContainer');
+    const content = document.getElementById('statsContent');
+    
+    container.style.display = 'block';
+    content.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Caricamento...</span></div></div>';
+    
+    fetch('/api/stats')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                content.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                return;
+            }
+            
+            content.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Statistiche parole (EN)</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Totale:</strong> ${data.word_stats.english.total_words.toLocaleString()}</li>
+                            <li><strong>Media:</strong> ${data.word_stats.english.avg_words}</li>
+                            <li><strong>Min/Max:</strong> ${data.word_stats.english.min_words}/${data.word_stats.english.max_words}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Statistiche parole (IT)</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Totale:</strong> ${data.word_stats.italian.total_words.toLocaleString()}</li>
+                            <li><strong>Media:</strong> ${data.word_stats.italian.avg_words}</li>
+                            <li><strong>Min/Max:</strong> ${data.word_stats.italian.min_words}/${data.word_stats.italian.max_words}</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h6>Distribuzione lunghezze</h6>
+                        <div class="row">
+                            <div class="col-md-2"><small>Molto corti:</small><br><strong>${data.length_distribution.very_short.count}</strong> (${data.length_distribution.very_short.percentage}%)</div>
+                            <div class="col-md-2"><small>Corti:</small><br><strong>${data.length_distribution.short.count}</strong> (${data.length_distribution.short.percentage}%)</div>
+                            <div class="col-md-2"><small>Medi:</small><br><strong>${data.length_distribution.medium.count}</strong> (${data.length_distribution.medium.percentage}%)</div>
+                            <div class="col-md-2"><small>Lunghi:</small><br><strong>${data.length_distribution.long.count}</strong> (${data.length_distribution.long.percentage}%)</div>
+                            <div class="col-md-2"><small>Molto lunghi:</small><br><strong>${data.length_distribution.very_long.count}</strong> (${data.length_distribution.very_long.percentage}%)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <strong>Rapporto espansione:</strong> ${data.expansion_ratio} (IT/EN)
+                    </small>
+                </div>
+            `;
+        })
+        .catch(error => {
+            content.innerHTML = '<div class="alert alert-danger">Errore nel caricamento delle statistiche</div>';
+            console.error('Error:', error);
+        });
+}
+</script>
+{% endblock %}
